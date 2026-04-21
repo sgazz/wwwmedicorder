@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medicorder — Event-Informed Trauma Intelligence</title>
+  <meta name="description" content="Medicorder is a med-tech platform concept that transforms crash-event data into structured trauma awareness for faster emergency preparation and smarter triage support." />
+  <meta name="keywords" content="Medicorder, med-tech, trauma intelligence, emergency response, crash data, AI healthcare, triage support, automotive safety" />
+  <meta name="author" content="Medicorder" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="theme-color" content="#07111d" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="canonical" href="https://medicorder.com/" />
+  <link rel="icon" href="/assets/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Medicorder — Event-Informed Trauma Intelligence" />
+  <meta property="og:description" content="From crash events to earlier injury insight. A founder-led med-tech concept connecting AI, safety systems, and emergency response." />
+  <meta property="og:url" content="https://medicorder.com/" />
+  <meta property="og:site_name" content="Medicorder" />
+  <meta property="og:image" content="https://medicorder.com/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Medicorder event-informed trauma intelligence visual" />
+  <meta property="og:locale" content="en_US" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Medicorder — Event-Informed Trauma Intelligence" />
+  <meta name="twitter:description" content="Transforming crash-event data into structured trauma awareness for earlier emergency context." />
+  <meta name="twitter:image" content="https://medicorder.com/assets/og-image.png" />
+
+  <style>
+    :root {
+      --bg: #07111d;
+      --bg2: #0b1727;
+      --panel: rgba(15, 28, 46, 0.88);
+      --line: rgba(160, 196, 224, 0.12);
+      --text: #eef6ff;
+      --muted: #9db3c9;
+      --cyan: #73e7ff;
+      --cyan2: #26c9ff;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.32);
+      --radius: 24px;
+      --max: 1240px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 14%, rgba(115,231,255,0.14), transparent 20%),
+        radial-gradient(circle at 88% 12%, rgba(38,201,255,0.08), transparent 18%),
+        linear-gradient(180deg, #05101a 0%, #07111d 40%, #0a1626 100%);
+      line-height: 1.58;
+      text-rendering: optimizeLegibility;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 14px;
+      z-index: 100;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #0f2a44;
+      color: #fff;
+      text-decoration: none;
+      border: 1px solid rgba(115, 231, 255, 0.5);
+    }
+
+    .skip-link:focus-visible { top: 12px; }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(calc(100% - 40px), var(--max));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 11, 20, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav-inner {
+      width: min(calc(100% - 40px), var(--max));
+      margin: 0 auto;
+      padding: 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: .95rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: #ffffff;
+      border: 1px solid rgba(255,255,255,0.8);
+      color: var(--cyan);
+      box-shadow: 0 0 0 1px rgba(115,231,255,0.18), 0 0 26px rgba(38,201,255,0.18);
+    }
+
+    .brand-mark img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .94rem;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      padding: 72px 0 28px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: 30px;
+    }
+
+    .hero-copy {
+      padding: 42px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      right: -80px;
+      top: -80px;
+      background: radial-gradient(circle, rgba(115,231,255,0.18), transparent 68%);
+      animation: pulse 8s ease-in-out infinite;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(115,231,255,0.08);
+      border: 1px solid rgba(115,231,255,0.16);
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: .82rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.2rem, 7vw, 6rem);
+      line-height: .95;
+      letter-spacing: -.05em;
+      max-width: 760px;
+    }
+
+    .lead {
+      margin-top: 20px;
+      color: #cad8e8;
+      font-size: 1.15rem;
+      max-width: 760px;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--cyan2));
+      color: #07202a;
+      box-shadow: 0 12px 30px rgba(38,201,255,0.22);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .hero-mini {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 12px;
+    }
+
+    .mini {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .mini strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: .95rem;
+    }
+
+    .mini span {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .hero-visual {
+      padding: 22px;
+    }
+
+    .visual-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: .92rem;
+      margin-bottom: 14px;
+    }
+
+    .status {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .body-map {
+      height: 520px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      box-shadow:
+        inset 0 0 0 1px rgba(115,231,255,0.06),
+        0 0 0 1px rgba(115,231,255,0.08),
+        0 0 34px rgba(38,201,255,0.14);
+    }
+
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .hero-image img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      border-radius: inherit;
+      opacity: 0.92;
+    }
+
+    .hero-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        radial-gradient(circle at 65% 38%, rgba(46, 210, 255, 0.12), transparent 40%),
+        linear-gradient(180deg, rgba(2, 10, 18, 0.2) 0%, rgba(2, 10, 18, 0.42) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .chip {
+      position: absolute;
+      max-width: 180px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(6, 16, 28, 0.88);
+      border: 1px solid rgba(115,231,255,0.16);
+      font-size: .84rem;
+      box-shadow: var(--shadow);
+      animation: float 6s ease-in-out infinite;
+      z-index: 3;
+      backdrop-filter: blur(4px);
+    }
+
+    .chip span {
+      display: block;
+      color: var(--muted);
+      font-size: .78rem;
+      margin-top: 4px;
+    }
+
+    .c1 { top: 76px; right: 18px; animation-delay: 0s; }
+    .c2 { top: 230px; left: 18px; animation-delay: 1.2s; }
+    .c3 { bottom: 68px; right: 24px; animation-delay: 2.3s; }
+
+    .recognition {
+      margin-top: 18px;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .recognition-title {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: .88rem;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: .92rem;
+      color: #dce8f4;
+    }
+
+    .section {
+      padding: 40px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1;
+      letter-spacing: -.045em;
+      max-width: 760px;
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 620px;
+      color: var(--muted);
+    }
+
+    .glass {
+      padding: 30px;
+    }
+
+    .grid-4, .grid-3, .grid-2 {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .grid-2 { grid-template-columns: .92fr 1.08fr; }
+
+    .card {
+      padding: 22px;
+      border-radius: 24px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: .84rem;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+    }
+
+    .card p,
+    .card li {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .quote-box {
+      padding: 26px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(14,30,49,0.92), rgba(8,18,31,0.95));
+      border: 1px solid rgba(115,231,255,0.14);
+      box-shadow: var(--shadow);
+    }
+
+    .quote {
+      margin: 0;
+      font-size: 1.18rem;
+      color: #d9ebff;
+    }
+
+    .quote strong { color: #c7f7ff; }
+
+    .founder-layout {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .founder-card {
+      padding: 26px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(14,29,48,0.9), rgba(8,18,31,0.92));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+    }
+
+    .avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--cyan);
+      background: linear-gradient(135deg, rgba(115,231,255,0.22), rgba(38,201,255,0.05));
+      border: 1px solid rgba(115,231,255,0.18);
+      margin-bottom: 16px;
+    }
+
+    .founder-card h3 { margin: 0 0 8px; }
+    .founder-card p, .founder-card li { color: var(--muted); }
+
+    .bullets {
+      margin: 16px 0 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .cta-box {
+      margin-top: 24px;
+      padding: 34px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, rgba(13,30,49,0.92), rgba(7,17,29,0.95));
+      border: 1px solid rgba(160,196,224,0.12);
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .cta-box h2 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1;
+      letter-spacing: -.045em;
+    }
+
+    .cta-box p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .contact-layout {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .contact-support {
+      margin-bottom: 18px;
+      line-height: 1.72;
+    }
+
+    .inquiry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 12px;
+    }
+
+    .inquiry-card {
+      display: block;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(115,231,255,0.22);
+      background: rgba(8, 22, 36, 0.6);
+      color: #d8e8f8;
+      font-size: .92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+    }
+
+    .inquiry-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(115,231,255,0.48);
+      background: rgba(11, 28, 45, 0.75);
+      box-shadow:
+        0 0 0 1px rgba(115,231,255,0.18),
+        0 14px 28px rgba(8, 22, 36, 0.55),
+        0 0 20px rgba(38,201,255,0.18);
+    }
+
+    .contact-action {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 22px;
+      border-radius: 20px;
+      border: 1px solid rgba(115,231,255,0.2);
+      background: linear-gradient(150deg, rgba(8, 23, 38, 0.74), rgba(4, 14, 24, 0.9));
+      box-shadow:
+        inset 0 0 0 1px rgba(115,231,255,0.06),
+        0 0 24px rgba(38,201,255,0.12);
+    }
+
+    .contact-action h3 {
+      margin: 0;
+      font-size: 1.16rem;
+      color: #e5f4ff;
+      letter-spacing: -.01em;
+    }
+
+    .contact-points {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 10px;
+      color: #c8d9ea;
+    }
+
+    .contact-points li::marker {
+      color: var(--cyan);
+    }
+
+    .contact-action p {
+      color: #c8d9ea;
+      font-size: .95rem;
+      line-height: 1.5;
+    }
+
+    footer {
+      padding: 34px 0 54px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .footer-line {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: .9; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .grid-4,
+      .grid-3,
+      .grid-2,
+      .founder-layout,
+      .hero-mini {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .hero, .section { padding-top: 34px; }
+      .hero-grid,
+      .grid-4,
+      .grid-3,
+      .grid-2,
+      .founder-layout,
+      .hero-mini {
+        grid-template-columns: 1fr;
+      }
+      .hero-copy,
+      .hero-visual,
+      .glass,
+      .recognition,
+      .cta-box {
+        padding: 24px;
+        border-radius: 24px;
+      }
+      .body-map { height: 430px; }
+      .chip {
+        max-width: 160px;
+        font-size: .8rem;
+      }
+      .chip span { font-size: .75rem; }
+      .c1 { top: 16px; right: 12px; }
+      .c2 { top: 176px; left: 12px; }
+      .c3 { right: 12px; bottom: 14px; }
+      .section-head {
+        flex-direction: column;
+        align-items: start;
+      }
+      .cta-box {
+        flex-direction: column;
+        align-items: start;
+      }
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+      .inquiry-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Medicorder",
+      "url": "https://medicorder.com/",
+      "email": "contact@medicorder.com",
+      "description": "Medicorder is a med-tech platform concept focused on event-informed trauma intelligence.",
+      "founder": {
+        "@type": "Person",
+        "name": "Stanko Gazibarić"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="Medicorder home">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="/assets/favicon-32x32.png" alt="" />
+          </span>MEDICORDER
+        </a>
+        <div class="nav-links">
+          <a href="#problem">Problem</a>
+          <a href="#how">How it works</a>
+          <a href="#why-now">Why now</a>
+          <a href="#founder">Founder</a>
+          <a href="#team">Team</a>
+          <a href="#investor">Investor View</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="panel hero-copy reveal">
+          <div class="eyebrow">Med-Tech • AI • Trauma Response</div>
+          <h1 id="hero-title">From crash events to earlier injury insight.</h1>
+          <p class="lead">
+            Medicorder is a med-tech platform concept that transforms crash-event data into structured trauma awareness — helping emergency systems prepare faster, triage smarter, and begin understanding injury risk before full clinical contact begins.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#how">Explore the concept</a>
+            <a class="btn btn-secondary" href="#contact">Partner with us</a>
+          </div>
+          <div class="hero-mini">
+            <div class="mini"><strong>Event-informed</strong><span>Moves beyond generic crash notification toward medically meaningful context.</span></div>
+            <div class="mini"><strong>AI-assisted</strong><span>Combines sensing, interpretation, and injury-oriented reasoning.</span></div>
+            <div class="mini"><strong>Human-centered</strong><span>Built around the critical minutes where earlier awareness can matter most.</span></div>
+          </div>
+        </div>
+
+        <div class="panel hero-visual reveal">
+          <div class="visual-top">
+            <div>Early trauma insight interface</div>
+            <div class="status">Signal pattern active</div>
+          </div>
+          <div class="body-map" role="img" aria-label="Driver seatbelt crash context visualization with triage signal overlays">
+            <div class="hero-image" aria-hidden="true">
+              <img src="/assets/hero-trauma-interface.png" alt="" loading="eager" decoding="async" />
+            </div>
+            <div class="chip c1">Thoracic event shift<span>Possible upper-body concentration pattern</span></div>
+            <div class="chip c2">Abdominal risk layer<span>Early suspicion requiring targeted attention</span></div>
+            <div class="chip c3">Triage priority output<span>Structured signal before clinical arrival</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container panel recognition reveal">
+        <h2 class="recognition-title">Positioned for serious conversations across med-tech, automotive, emergency systems and research</h2>
+        <div class="pill-row">
+          <div class="pill">Founder-led vision</div>
+          <div class="pill">Multidisciplinary team</div>
+          <div class="pill">AI + Safety + Medicine</div>
+          <div class="pill">ZGC Forum 2022</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="problem" aria-labelledby="problem-title">
+      <div class="container panel glass">
+        <div class="section-head">
+          <h2 id="problem-title">Why the first minutes matter</h2>
+          <p>
+            After severe road trauma, the most dangerous injuries may still be invisible. Emergency teams often work under time pressure, with incomplete information about crash dynamics, body impact distribution, and probable severity.
+          </p>
+        </div>
+        <div class="grid-4">
+          <div class="card"><span class="tag">Hidden</span><p>Internal trauma is not always apparent in the earliest post-crash moments.</p></div>
+          <div class="card"><span class="tag">Limited</span><p>Responders often triage with minimal insight into what truly happened inside the vehicle.</p></div>
+          <div class="card"><span class="tag">Earlier</span><p>Faster injury awareness may improve preparation, prioritization, and routing decisions.</p></div>
+          <div class="card"><span class="tag">Connected</span><p>Medicorder explores a bridge between event data and clinically relevant decision support.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="how-title">How Medicorder works</h2>
+          <p>
+            Medicorder is designed as an event-informed intelligence layer that turns crash-related signals into structured trauma insight through sensing, AI interpretation, and injury-oriented output.
+          </p>
+        </div>
+        <div class="grid-4">
+          <div class="card"><span class="tag">01</span><h3>Event capture</h3><p>Crash-related signals and occupant-event indicators are acquired from intelligent safety systems and related data layers.</p></div>
+          <div class="card"><span class="tag">02</span><h3>AI interpretation</h3><p>Advanced models analyze event dynamics and correlate them with medically relevant injury-risk patterns.</p></div>
+          <div class="card"><span class="tag">03</span><h3>Injury mapping</h3><p>The system estimates possible trauma regions, intensity indicators, and structured risk outputs.</p></div>
+          <div class="card"><span class="tag">04</span><h3>Response support</h3><p>Emergency stakeholders receive earlier context that may improve triage readiness and clinical preparation.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="why-now" aria-labelledby="why-now-title">
+      <div class="container grid-2">
+        <div class="card">
+          <span class="tag">Why now</span>
+          <h2 id="why-now-title">The timing for Medicorder is stronger than ever</h2>
+          <ul class="bullets">
+            <li>Vehicles are becoming smarter, more connected, and increasingly data-rich.</li>
+            <li>Emergency systems need earlier context, not only faster alerts.</li>
+            <li>AI is now mature enough to support structured interpretation of complex event patterns.</li>
+            <li>Healthcare and safety systems are under pressure to reduce delay and improve outcomes.</li>
+          </ul>
+        </div>
+        <div class="quote-box">
+          <span class="tag">Positioning</span>
+          <p class="quote">
+            Medicorder is not just a hardware idea. <strong>It is a future-facing trauma intelligence platform</strong> built around one decisive question: how can medical understanding begin earlier after a crash?
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="founder" aria-labelledby="founder-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="founder-title">The founder story is the credibility engine</h2>
+          <p>
+            Medicorder begins with a rare advantage: the idea did not come from abstraction. It came from a real medical perspective shaped by long-term exposure to emergency reality.
+          </p>
+        </div>
+        <div class="founder-layout">
+          <article class="founder-card" aria-labelledby="founder-name">
+            <div class="avatar" aria-hidden="true">S</div>
+            <h3 id="founder-name">Stanko Gazibarić</h3>
+            <p>Founder of Medicorder with over two decades of medical field experience and a direct understanding of the limits of post-crash assessment in the earliest critical moments.</p>
+            <ul class="bullets">
+              <li>Medical-origin insight, not trend-driven ideation</li>
+              <li>Human-centered mission with global relevance</li>
+              <li>Founder narrative rooted in real emergency care challenges</li>
+            </ul>
+          </article>
+          <div class="card">
+            <span class="tag">Why it matters</span>
+            <h3>A founder who comes from the problem</h3>
+            <p>
+              In early-stage med-tech, trust is everything. Medicorder’s strongest differentiator is not only its concept — it is the authenticity of its origin. The project is driven by someone who has seen firsthand how difficult it is to assess trauma quickly when time is short and the real injury picture is still hidden.
+            </p>
+            <p style="margin-top:14px; color:var(--muted);">
+              For investors, partners, and institutions, that matters. It means the project starts with a genuine clinical need, not a superficial innovation angle.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="team" aria-labelledby="team-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="team-title">Built by multidisciplinary expertise</h2>
+          <p>
+            The Medicorder vision is strengthened by expertise spanning medical practice, artificial intelligence, signal processing, road safety, hardware systems, and biomedical engineering.
+          </p>
+        </div>
+        <div class="grid-3">
+          <div class="card"><span class="tag">Medical origin</span><h3>Clinical perspective</h3><p>A concept rooted in real emergency and trauma-assessment needs rather than generic technology positioning.</p></div>
+          <div class="card"><span class="tag">AI depth</span><h3>Academic and technical rigor</h3><p>Supported by experts in machine learning, signal processing, control systems, and advanced software architecture.</p></div>
+          <div class="card"><span class="tag">Safety systems</span><h3>Road safety and biomedicine</h3><p>Backed by knowledge in automotive safety, biomedical systems, hardware design, and injury-oriented interpretation.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="investor" aria-labelledby="investor-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="investor-title">Investor view</h2>
+          <p>
+            Medicorder sits at the intersection of healthcare, mobility, AI, safety systems, and emergency-response infrastructure — a rare position with both human impact and platform potential.
+          </p>
+        </div>
+        <div class="grid-4">
+          <div class="card"><span class="tag">Market logic</span><h3>Cross-sector relevance</h3><p>Applicable across emergency medicine, automotive innovation, road safety, research, and data-driven system partnerships.</p></div>
+          <div class="card"><span class="tag">Differentiation</span><h3>Not another alert system</h3><p>The real value is not detecting that a crash happened, but interpreting what it may mean for the human body.</p></div>
+          <div class="card"><span class="tag">Strategic depth</span><h3>Hardware as entry, platform as vision</h3><p>Belts, seats, and wearables can be seen as input layers into a broader event-informed trauma intelligence platform.</p></div>
+          <div class="card"><span class="tag">Credibility</span><h3>Founder + expert team</h3><p>Combines founder authenticity, scientific strength, and an unusually strong mission-driven narrative.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" aria-labelledby="milestones-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="milestones-title">Milestones and trajectory</h2>
+          <p>
+            Medicorder carries a founder-led origin, interdisciplinary depth, early recognition, and a clear ambition to evolve into a globally relevant med-tech platform.
+          </p>
+        </div>
+        <div class="grid-3">
+          <div class="card"><span class="tag">2017</span><h3>Concept origin</h3><p>Born from real emergency-care perspective and the need for earlier trauma understanding after road accidents.</p></div>
+          <div class="card"><span class="tag">2022</span><h3>Recognition</h3><p>Positioned among top innovation participants at ZGC Forum, strengthening the project’s international visibility.</p></div>
+          <div class="card"><span class="tag">2026+</span><h3>Premium repositioning</h3><p>Moving toward sharper med-tech identity, stronger partnerships, and investor-grade communication.</p></div>
+        </div>
+
+        <div class="cta-box" id="contact" aria-labelledby="contact-title">
+          <div class="contact-layout">
+            <div>
+              <h2 id="contact-title">Open for collaboration</h2>
+              <p class="contact-support">
+                Medicorder welcomes conversations with healthcare innovators, automotive partners, research institutions, emergency-response stakeholders, and investors who see the future in event-informed trauma intelligence.
+              </p>
+              <div class="inquiry-grid" aria-label="Inquiry categories">
+                <a class="inquiry-card js-contact-link" data-inquiry="Partnership" href="#" aria-label="Start Partnership inquiry">Partnership</a>
+                <a class="inquiry-card js-contact-link" data-inquiry="Research" href="#" aria-label="Start Research inquiry">Research</a>
+                <a class="inquiry-card js-contact-link" data-inquiry="Investment" href="#" aria-label="Start Investment inquiry">Investment</a>
+                <a class="inquiry-card js-contact-link" data-inquiry="General Inquiry" href="#" aria-label="Start General Inquiry">General Inquiry</a>
+              </div>
+            </div>
+            <aside class="contact-action" aria-label="Primary contact action">
+              <h3>Why connect with Medicorder</h3>
+              <ul class="contact-points">
+                <li>Strategic partnerships in med-tech and automotive safety</li>
+                <li>Research and validation opportunities</li>
+                <li>Investor conversations and long-term growth vision</li>
+                <li>Emergency-response innovation initiatives</li>
+              </ul>
+              <a class="btn btn-primary js-contact-link" data-inquiry="Medicorder Inquiry" href="#" aria-label="Send Medicorder inquiry email">Contact Medicorder</a>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-line">
+      <div>Medicorder © 2026</div>
+      <div>Event-informed trauma intelligence for the moments that matter most.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var contactEmail = "contact@medicorder.com";
+      var contactEmailNodes = document.querySelectorAll(".js-contact-email");
+      var contactLinks = document.querySelectorAll(".js-contact-link");
+
+      contactEmailNodes.forEach(function (node) {
+        node.textContent = contactEmail;
+      });
+
+      contactLinks.forEach(function (link) {
+        var inquiry = link.getAttribute("data-inquiry") || "Medicorder Inquiry";
+        var subject = inquiry === "Medicorder Inquiry" ? inquiry : "Medicorder Inquiry - " + inquiry;
+        var body = [
+          "Hello Medicorder team,",
+          "",
+          "Inquiry type: " + inquiry,
+          "Name:",
+          "Organization:",
+          "Country:",
+          "",
+          "Message:",
+          "",
+          "Preferred next step:",
+          "",
+          "Best regards,"
+        ].join("\n");
+
+        link.setAttribute("href", "mailto:" + contactEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body));
+      });
+
+      var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var revealItems = document.querySelectorAll(".reveal");
+
+      if (prefersReducedMotion) {
+        revealItems.forEach(function (el) { el.classList.add("in-view"); });
+        return;
+      }
+
+      if (!("IntersectionObserver" in window)) {
+        revealItems.forEach(function (el) { el.classList.add("in-view"); });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+      revealItems.forEach(function (item) { observer.observe(item); });
+    })();
+  </script>
+</body>
+</html>

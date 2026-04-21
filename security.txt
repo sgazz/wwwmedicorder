@@ -1,0 +1,6 @@
+Contact: mailto:contact@medicorder.com
+Expires: 2027-04-21T23:59:59Z
+Preferred-Languages: en, sr
+Canonical: https://medicorder.com/security.txt
+Policy: https://medicorder.com/
+Acknowledgments: https://medicorder.com/

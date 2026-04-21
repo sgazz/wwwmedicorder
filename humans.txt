@@ -1,0 +1,14 @@
+/* TEAM */
+Company: Medicorder
+Founder: Stanko Gazibarić
+Contact: contact@medicorder.com
+Website: https://medicorder.com
+
+/* THANKS */
+Emergency medicine professionals
+AI and biomedical engineering collaborators
+
+/* SITE */
+Standards: HTML5, CSS3
+Language: English
+Last update: 2026-04-21
